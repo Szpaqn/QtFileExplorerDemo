@@ -6,8 +6,10 @@
 class QLabel;
 class QComboBox;
 class QListView;
+class QTreeView;
 class QFileSystemModel;
 class QVBoxLayout;
+class QHBoxLayout;
 
 
 class MainWindow : public QMainWindow
@@ -21,16 +23,22 @@ public:
     void InitializeView();
 
 private slots:
+    void TreeDoubleClicked();
     void ListDoubleClicked();
     void DriveChanged();
-    void UpdatePathLabel();
+    void UpdatePathLabelDriveChange();
+    void UpdatePathLabelTreeChange();
+    void UpdatePathLabelPathChange();
+
 private:
-    QComboBox *comboButton;
+    QComboBox *driveSelectCombo;
     QFileSystemModel *fileModel;
     QListView *listView;
-    QVBoxLayout *boxLayout;
+    QTreeView *treeView;
+    QVBoxLayout *mainBoxLayout;
+    QVBoxLayout *upperBoxLayout;
+    QHBoxLayout *lowerBoxLayout;
     QWidget *mainWidget;
     QLabel *currentPathLabel;
-
 };
 #endif // MAINWINDOW_H
