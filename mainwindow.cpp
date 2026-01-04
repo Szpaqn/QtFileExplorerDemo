@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include <QComboBox>
 #include <QListView>
+#include <QLabel>
 #include <QFileSystemModel>
 #include <QVBoxLayout>
 #include <QString>
@@ -15,6 +16,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(listView, &QListView::doubleClicked, this, &MainWindow::ListDoubleClicked);
     connect(comboButton, &QComboBox::currentIndexChanged, this, &MainWindow::DriveChanged);
+    connect(listView, &QListView::doubleClicked, this, &MainWindow::UpdatePathLabel);
+    connect(comboButton, &QComboBox::currentIndexChanged, this, &MainWindow::UpdatePathLabel);
 }
 
 MainWindow::~MainWindow() {}
@@ -35,15 +38,21 @@ void MainWindow::InitializeView()
         }
     }
 
+    QString currentPath(QDir::currentPath());
+
     fileModel = new QFileSystemModel();
-    fileModel->setRootPath(QDir::currentPath());
+    fileModel->setRootPath(currentPath);
 
     listView = new QListView(this);
     listView->setModel(fileModel);
-    listView->setRootIndex(fileModel->index(QString(QDir::currentPath() + QString("/../.."))));
+    listView->setRootIndex(fileModel->index(currentPath));
+
+    currentPathLabel = new QLabel(this);
+    currentPathLabel->setText(currentPath);
 
     boxLayout = new QVBoxLayout();
     boxLayout->addWidget(comboButton,1);
+    boxLayout->addWidget(currentPathLabel,1);
     boxLayout->addWidget(listView,1);
 
     mainWidget = new QWidget(this);
@@ -71,4 +80,9 @@ void MainWindow::ListDoubleClicked()
 void MainWindow::DriveChanged()
 {
     listView->setRootIndex(fileModel->index(comboButton->currentText()));
+}
+
+void MainWindow::UpdatePathLabel()
+{
+    currentPathLabel->setText(fileModel->filePath(listView->currentIndex()));
 }

@@ -3,9 +3,10 @@
 
 #include <QMainWindow>
 
+class QLabel;
 class QComboBox;
-class QFileSystemModel;
 class QListView;
+class QFileSystemModel;
 class QVBoxLayout;
 
 
@@ -22,12 +23,14 @@ public:
 private slots:
     void ListDoubleClicked();
     void DriveChanged();
+    void UpdatePathLabel();
 private:
     QComboBox *comboButton;
     QFileSystemModel *fileModel;
     QListView *listView;
     QVBoxLayout *boxLayout;
     QWidget *mainWidget;
+    QLabel *currentPathLabel;
 
 };
 #endif // MAINWINDOW_H
