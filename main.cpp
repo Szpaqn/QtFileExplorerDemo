@@ -17,7 +17,8 @@ int main(int argc, char *argv[])
             break;
         }
     }
-    MainWindow w;
+    auto w = MainWindow();
     w.show();
+
     return a.exec();
 }
